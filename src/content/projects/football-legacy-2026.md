@@ -9,10 +9,10 @@ stack:
   - Coolify
 links:
   - label: "Register for Footballeon"
-    href: "https://footleg2026.davisco.dev/register"
+    href: "https://footballeon.davisco.dev/register"
     external: true
   - label: "Log in to Footballeon"
-    href: "https://footleg2026.davisco.dev/login"
+    href: "https://footballeon.davisco.dev/login"
     external: true
 ---
 

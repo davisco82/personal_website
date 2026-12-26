@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
 const projects = await getCollection("projects");
-const footballLegacy = projects.find((project) => project.id === "football-legacy-2026");
+const footballeon = projects.find((project) => project.id === "football-legacy-2026");
 const earlyGames = ["real-world-hero", "agent-usa"]
   .map((slug) => projects.find((project) => project.id === slug))
   .filter(Boolean);
@@ -31,10 +31,10 @@ const apps = ["vibronyx", "tidytap"]
       </div>
     </div>
 
-    {footballLegacy && (
+    {footballeon && (
       <article id="footballeon" class="project-open-feature">
         <div class="project-open-feature__logo">
-          <img src="/images/content/tools/football_legacy_logo.webp" alt="Footballeon" loading="eager" />
+          <img src="/images/content/tools/footballeon-logo.webp" alt="Footballeon" loading="eager" />
         </div>
         <div class="project-open-feature__content">
           <div class="project-open-kicker">Featured game · launching spring 2027</div>
@@ -42,8 +42,8 @@ const apps = ["vibronyx", "tidytap"]
           <p>Football management simulation built around long-term club decisions, squad development and a living season loop.</p>
           <p class="project-open-test">Official launch planned for spring 2027</p>
           <div class="project-open-actions">
-            <a href="https://footleg2026.davisco.dev/register" target="_blank" rel="noreferrer" class="project-open-button project-open-button--primary">Register for the game</a>
-            <a href="https://footleg2026.davisco.dev/login" target="_blank" rel="noreferrer" class="project-open-button">Log in</a>
+            <a href="https://footballeon.davisco.dev/register" target="_blank" rel="noreferrer" class="project-open-button project-open-button--primary">Register for the game</a>
+            <a href="https://footballeon.davisco.dev/login" target="_blank" rel="noreferrer" class="project-open-button">Log in</a>
           </div>
         </div>
       </article>
