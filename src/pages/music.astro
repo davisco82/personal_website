@@ -16,8 +16,7 @@ const mixes = sortedReleases.filter((item) => item.data.type === "mix");
 const tracks = sortedReleases.filter((item) => item.data.type === "track");
 const featuredPacks = downloads
   .filter((item) => item.data.kind === "music-pack")
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 4);
+  .sort((a, b) => a.data.order - b.data.order);
 
 const getPackLabel = (item, index) => {
   const text = `${item.data.title} ${item.data.description}`.toLowerCase();
@@ -103,7 +102,7 @@ const getPackLabel = (item, index) => {
               >
                 YouTube Channel
               </a>
-              <a href="/downloads#music-packs" class="music-action-button music-action-button--neutral">
+              <a href="#music-packs" class="music-action-button music-action-button--neutral">
                 Browse All Packs
               </a>
             </div>
@@ -125,13 +124,13 @@ const getPackLabel = (item, index) => {
           </div>
         </div>
 
-        <section class="music-section-block">
+        <section id="music-packs" class="music-section-block scroll-mt-28">
           <div class="music-section-head">
             <div>
               <h3 class="text-2xl font-semibold text-white">Featured Music Packs</h3>
               <p class="mt-2 text-sm text-zinc-400">A selection of the current background catalog.</p>
             </div>
-            <a href="/downloads" class="music-section-link">View all packs</a>
+            <span class="music-section-link">{featuredPacks.length} current packs</span>
           </div>
 
           <div class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">

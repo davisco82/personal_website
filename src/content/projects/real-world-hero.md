@@ -12,8 +12,6 @@ links:
   - label: "Live"
     href: "https://hero.davisco.dev"
     external: true
-  - label: "Stack"
-    href: "/stack"
 ---
 
 Real World Hero is a Laravel-based application with a production Docker setup.

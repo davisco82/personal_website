@@ -44,13 +44,15 @@ Current collections:
 
 Each collection is validated by schema, so frontmatter must match the defined fields.
 
-## Posts Workflow
+## Journal Workflow
 
-Posts are stored as Markdown files in [`src/content/posts`](./src/content/posts).
+Journal entries are stored as Markdown files in [`src/content/posts`](./src/content/posts).
+They are not exposed as a public Journal route; the homepage reads the latest entries into
+the `What's New` section. A future private admin surface will manage this collection.
 
 This is the expected workflow:
 
-1. Create a new `.md` file in `src/content/posts`.
+1. Create a new `.md` file in `src/content/posts` (until the admin surface is available).
 2. Add frontmatter that matches the `posts` schema.
 3. Write the body content in Markdown.
 4. Build the site.
@@ -78,7 +80,7 @@ Optional fields:
 - `draft`
 - `tags`
 
-The posts index at [`src/pages/posts.astro`](./src/pages/posts.astro) and the homepage both read from `getCollection("posts")`, so new Markdown posts automatically appear after the next build.
+The homepage reads from `getCollection("posts")`, so new Markdown entries automatically appear in `What's New` after the next build.
 
 ## Music Hub
 
@@ -123,7 +125,7 @@ The `/projects` page is structured similarly to `/music`:
 
 Project metadata is stored in Markdown files under [`src/content/projects`](./src/content/projects).
 
-## Adding a New Post
+## Adding a New Journal Entry
 
 To add a new post manually:
 

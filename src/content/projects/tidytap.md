@@ -6,9 +6,7 @@ stack:
   - JavaScript
   - Node.js
   - Docker
-links:
-  - label: "Devlog"
-    href: "/posts"
+links: []
 ---
 
 TidyTap is an app/tool project currently in active development.

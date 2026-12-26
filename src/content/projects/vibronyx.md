@@ -6,9 +6,7 @@ stack:
   - TypeScript
   - Node.js
   - Docker
-links:
-  - label: "Devlog"
-    href: "/posts"
+links: []
 ---
 
 Vibronyx is an app/tool project currently in active development.

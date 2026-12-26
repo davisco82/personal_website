@@ -12,7 +12,7 @@ links:
     href: "https://www.youtube.com/"
     external: true
   - label: "Music Packs"
-    href: "/downloads"
+    href: "/music/#music-packs"
   - label: "Lab Detail"
     href: "/music/davisco-music-lab"
 ---

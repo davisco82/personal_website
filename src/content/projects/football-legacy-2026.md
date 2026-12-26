@@ -1,6 +1,6 @@
 ---
-title: "Football Legacy 2026"
-description: "Football management simulation built with Flask, PostgreSQL and Docker."
+title: "Footballeon"
+description: "A football management game about building a squad and guiding your club season by season. Official launch planned for spring 2027."
 status: "Development"
 stack:
   - Flask
@@ -8,11 +8,12 @@ stack:
   - Docker
   - Coolify
 links:
-  - label: "Live"
-    href: "https://fm2026.davisco.dev"
+  - label: "Register for Footballeon"
+    href: "https://footleg2026.davisco.dev/register"
     external: true
-  - label: "Devlog"
-    href: "/posts"
+  - label: "Log in to Footballeon"
+    href: "https://footleg2026.davisco.dev/login"
+    external: true
 ---
 
-Football Legacy 2026 is a long-term football management simulation project.
+Footballeon is a football management game currently in development, with an official launch planned for spring 2027.

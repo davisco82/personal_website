@@ -6,64 +6,104 @@ const posts = (await getCollection("posts"))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const latestPosts = posts.slice(0, 3);
+const projects = (await getCollection("projects")).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+const featuredProject = projects.find((project) => project.id === "football-legacy-2026") ?? projects[0];
+const activeProjects = projects.filter((project) => project.id !== featuredProject?.id).slice(0, 2);
 ---
 
 <BaseLayout
-  title="DaVisco Entertainment"
-  description="DaVisco Entertainment combines active software development with AI-driven music production."
+  title="Footballeon | DaVisco Entertainment"
+  description="Get ready for Footballeon, a football management game launching in spring 2027."
   theme="home"
 >
-  <section class="home-hero grid gap-8 pt-6 pb-4 md:grid-cols-[1.3fr_0.7fr] md:items-start">
+  <section id="footballeon" class="home-hero grid gap-8 pt-6 pb-10 md:grid-cols-[1.3fr_0.7fr] md:items-center">
     <div class="fade-up">
-      <h1 class="max-w-4xl text-5xl font-bold tracking-tight text-white md:text-7xl">
-        Build. Play. Ship. Soundtrack.
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">Football management · Launching spring 2027</p>
+      <h1 class="mt-4 max-w-4xl text-5xl font-bold tracking-tight text-white md:text-7xl">
+        Build your club. Shape every season.
       </h1>
 
       <p class="mt-6 max-w-3xl text-lg leading-8 text-zinc-400">
-        I build apps and production tools, then ship creator-focused
-        background music packs and AI music experiments in one system.
+        Footballeon is a football management game about building a squad, making the calls and taking your club forward season by season.
       </p>
 
-      <div class="mt-10 grid gap-6 sm:grid-cols-2">
-        <a href="/projects/" class="energy-card border-l-4 border-cyan-300/70 pl-4">
-          <p class="text-xs uppercase tracking-[0.2em] text-cyan-300">Development</p>
-          <h2 class="mt-3 text-xl font-semibold text-white">Games & Apps</h2>
-          <p class="mt-3 text-sm leading-7 text-zinc-300">Active projects, experiments and tools in progress.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://footleg2026.davisco.dev/register" target="_blank" rel="noreferrer" class="btn-primary-brand inline-flex rounded-xl px-5 py-3 text-sm font-semibold text-zinc-950">
+          Register for Footballeon
         </a>
-        <a href="/music/" class="energy-card border-l-4 border-violet-300/70 pl-4">
-          <p class="text-xs uppercase tracking-[0.2em] text-violet-300">Music</p>
-          <h2 class="mt-3 text-xl font-semibold text-white">DaVisco Music</h2>
-          <p class="mt-3 text-sm leading-7 text-zinc-300">Lab updates, releases and creator-ready background packs.</p>
+        <a href="/projects/#footballeon" class="inline-flex rounded-xl border border-zinc-700 bg-zinc-900/50 px-5 py-3 text-sm font-semibold text-zinc-200 hover:border-cyan-300/50 hover:text-white">
+          About the game
         </a>
       </div>
+      <p class="mt-4 text-xs text-zinc-500">Already have an account? <a class="text-cyan-300 hover:text-cyan-200" href="https://footleg2026.davisco.dev/login" target="_blank" rel="noreferrer">Log in</a></p>
 
     </div>
 
-    <aside class="glass-card energy-card fade-up relative overflow-hidden rounded-2xl [animation-delay:120ms]">
-      <img
-        src="/images/davisco-anime_picture.png"
-        alt="DaVisco creator portrait"
-        class="absolute inset-0 h-full w-full object-cover object-center brightness-110 saturate-110"
-      />
-      <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/15 via-zinc-950/40 to-zinc-950/84"></div>
-      <div class="relative z-10 flex min-h-[30rem] flex-col justify-end p-6">
-        <p class="text-xs uppercase tracking-[0.25em] text-cyan-300">About</p>
-        <h2 class="mt-2 text-2xl font-semibold text-white">About the Creator</h2>
-        <p class="mt-3 max-w-sm text-zinc-200/90">
-          I build both sides of this system: practical development tools and
-          AI-assisted music workflows for creators.
-        </p>
-        <a
-          href="/contact"
-          class="mt-5 inline-block text-sm font-semibold text-cyan-200 hover:text-cyan-100"
-        >
-          More in Contact
-        </a>
-      </div>
+    <aside class="fade-up flex min-h-64 items-center justify-center rounded-2xl border border-cyan-300/20 bg-[radial-gradient(ellipse_at_center,rgba(8,145,178,0.16),rgba(9,9,11,0.2)_68%)] p-8 [animation-delay:120ms]">
+      <img src="/images/content/tools/football_legacy_logo.webp" alt="Footballeon" class="h-auto w-full max-w-[25rem] object-contain" loading="eager" />
     </aside>
   </section>
 
-  <section class="relative mt-3 overflow-hidden rounded-3xl border border-cyan-300/25 bg-gradient-to-br from-cyan-950/45 via-zinc-950/72 to-violet-950/42 p-5 pb-6 shadow-[0_28px_70px_rgba(2,8,22,0.62)] backdrop-blur-sm fade-up [animation-delay:160ms] md:mt-4 md:p-6">
+  {featuredProject && (
+    <section class="feature-surface relative overflow-hidden rounded-3xl border border-cyan-300/25 p-6 shadow-[0_28px_70px_rgba(2,8,22,0.62)] fade-up [animation-delay:140ms] md:p-8">
+      <div class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl"></div>
+      <div class="relative grid gap-6 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center">
+        <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">Featured game · launching spring 2027</p>
+          <h2 class="mt-3 text-3xl font-bold text-white md:text-4xl">Footballeon</h2>
+          <p class="mt-3 max-w-2xl text-lg leading-8 text-zinc-300">{featuredProject.data.description}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {featuredProject.data.stack.slice(0, 4).map((item) => (
+              <span class="rounded-full border border-zinc-700/80 bg-zinc-950/40 px-3 py-1 text-xs font-medium text-zinc-300">{item}</span>
+            ))}
+          </div>
+        </div>
+        <div class="md:text-right">
+        <a href="https://footleg2026.davisco.dev/register" target="_blank" rel="noreferrer" class="inline-flex rounded-xl border border-cyan-300/50 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-100 hover:border-cyan-200 hover:bg-cyan-400/15">
+          Register
+        </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="pt-10 pb-4 fade-up [animation-delay:160ms] md:pt-14">
+    <div class="mb-6 max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400">More from DaVisco</p>
+      <h2 class="mt-3 text-3xl font-bold text-white">Other projects and music.</h2>
+      <p class="mt-3 text-zinc-400">Explore the rest of the studio when you want to look beyond Footballeon.</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="glass-card energy-card accent-dev rounded-2xl p-7">
+        <p class="text-xs uppercase tracking-[0.25em] text-cyan-300">Development</p>
+        <h2 class="mt-3 text-3xl font-bold text-white">Games & Apps</h2>
+        <p class="mt-3 text-zinc-300">Games, applications and tools designed around practical use and ongoing learning.</p>
+        <ul class="mt-5 space-y-3">
+          {activeProjects.map((project) => (
+            <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4">
+              <h3 class="text-lg font-semibold text-white">{project.data.title}</h3>
+              <p class="mt-2 text-sm text-zinc-400">{project.data.description}</p>
+            </li>
+          ))}
+        </ul>
+        <a href="/projects/" class="mt-5 inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200">Explore all projects →</a>
+      </article>
+
+      <article class="glass-card energy-card accent-music rounded-2xl p-7">
+        <p class="text-xs uppercase tracking-[0.25em] text-violet-300">Music</p>
+        <h2 class="mt-3 text-3xl font-bold text-white">Music for creators & listeners</h2>
+        <p class="mt-3 text-zinc-300">Creator-ready background packs alongside original DaVisco artist releases.</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/music/" class="text-sm font-semibold text-violet-200 hover:text-violet-100">Open Music Hub →</a>
+          <a href="/music/#music-packs" class="text-sm font-semibold text-cyan-300 hover:text-cyan-200">Browse packs →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="relative mt-8 overflow-hidden rounded-3xl border border-cyan-300/25 bg-gradient-to-br from-cyan-950/45 via-zinc-950/72 to-violet-950/42 p-5 pb-6 shadow-[0_28px_70px_rgba(2,8,22,0.62)] backdrop-blur-sm fade-up [animation-delay:190ms] md:p-6">
     <div class="pointer-events-none absolute -left-20 -top-16 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl"></div>
     <div class="pointer-events-none absolute right-[-5rem] top-8 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl"></div>
     <div class="pointer-events-none absolute bottom-[-4rem] left-1/3 h-44 w-44 rounded-full bg-blue-500/15 blur-3xl"></div>
@@ -84,81 +124,19 @@ const latestPosts = posts.slice(0, 3);
           </p>
           <h2 class="mt-2 line-clamp-2 text-lg font-semibold leading-6 text-white">{post.data.title}</h2>
           <p class="mt-2 line-clamp-2 text-sm text-zinc-400">{post.data.description}</p>
-          <a
-            href={`/posts/${post.id}/`}
-            class="mt-2 inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200"
-          >
-            Read post
-          </a>
         </article>
       ))}
     </div>
     <div class="mt-4 text-center">
-      <a href="/posts/" class="inline-flex rounded-xl border border-zinc-700/80 px-4 py-2 text-sm font-medium text-zinc-300 hover:border-zinc-500 hover:text-white">
-        View more
-      </a>
+      <p class="text-center text-xs uppercase tracking-[0.2em] text-zinc-500">Updates managed in Journal</p>
     </div>
     </div>
   </section>
 
-  <section class="pt-8 pb-8 fade-up [animation-delay:190ms] md:pt-12">
-    <div class="grid gap-6 md:grid-cols-2">
-      <article class="glass-card energy-card accent-dev rounded-2xl p-7">
-        <p class="text-xs uppercase tracking-[0.25em] text-cyan-300">Development</p>
-        <h2 class="mt-3 text-3xl font-bold text-white">Games & Apps</h2>
-        <p class="mt-3 text-zinc-300">
-          Active projects currently in development and moving into testing.
-        </p>
-        <ul class="mt-5 space-y-4">
-          <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4">
-            <h3 class="text-lg font-semibold text-white">Football Legacy 2026</h3>
-            <p class="mt-2 text-sm text-zinc-400">Status: Development</p>
-            <p class="mt-2 text-sm font-medium text-amber-300">
-              Testing window: August/September 2026
-            </p>
-          </li>
-          <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4">
-            <h3 class="text-lg font-semibold text-white">Vibronyx</h3>
-            <p class="mt-2 text-sm text-zinc-400">Status: Development</p>
-            <p class="mt-2 text-sm font-medium text-amber-300">
-              Testing window: August/September 2026
-            </p>
-          </li>
-        </ul>
-        <a href="/projects/" class="mt-5 inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200">
-          Open all development projects
-        </a>
-      </article>
-
-      <article class="glass-card energy-card accent-music rounded-2xl p-7">
-        <p class="text-xs uppercase tracking-[0.25em] text-violet-300">Music</p>
-        <h2 class="mt-3 text-3xl font-bold text-white">DaVisco Music</h2>
-        <p class="mt-3 text-zinc-300">
-          Two connected music directions: creator packs and artist releases.
-        </p>
-        <ul class="mt-5 space-y-4">
-          <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4">
-            <h3 class="text-lg font-semibold text-white">DaVisco Background Lab</h3>
-            <p class="mt-2 text-sm text-zinc-400">
-              Background music packs across different moods for content creators.
-            </p>
-          </li>
-          <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4">
-            <h3 class="text-lg font-semibold text-white">DaVisco Music</h3>
-            <p class="mt-2 text-sm text-zinc-400">
-              My artist project with original lyrics and AI-assisted curated music.
-            </p>
-          </li>
-        </ul>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a href="/music/" class="inline-block text-sm font-semibold text-violet-200 hover:text-violet-100">
-            Open Music Hub
-          </a>
-          <a href="/downloads#music-packs" class="inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200">
-            Open background packs
-          </a>
-        </div>
-      </article>
-    </div>
+  <section class="pb-4 pt-10 text-center fade-up [animation-delay:210ms] md:pt-14">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">About DaVisco</p>
+    <h2 class="mx-auto mt-3 max-w-2xl text-3xl font-bold text-white">An independent practice built to keep moving.</h2>
+    <p class="mx-auto mt-4 max-w-2xl leading-7 text-zinc-400">DaVisco is where product experiments, game development and music publishing can grow independently while remaining part of one deliberate system.</p>
+    <a href="/contact" class="mt-6 inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200">Start a conversation →</a>
   </section>
 </BaseLayout>

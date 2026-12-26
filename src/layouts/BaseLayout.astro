@@ -59,10 +59,9 @@ const navLinkClass = (href, accent = "cyan") =>
           </a>
 
           <nav class="flex flex-wrap items-center gap-2 text-sm font-semibold text-zinc-200 md:text-base">
-            <a href="/projects/" class={navLinkClass("/projects/")}>Development</a>
-            <a href="/music/" class={navLinkClass("/music/", "violet")}>Music</a>
-            <a href="/posts/" class={navLinkClass("/posts/")}>Posts</a>
-            <a href="/stack" class={navLinkClass("/stack")}>Tech Stack</a>
+            <a href="https://footleg2026.davisco.dev/register" target="_blank" rel="noreferrer" class="rounded-lg border border-cyan-300/35 bg-cyan-400/10 px-3 py-2 text-cyan-100 hover:border-cyan-200/70 hover:bg-cyan-400/15">Footballeon</a>
+            <a href="/projects/" class={navLinkClass("/projects/")}>Projects</a>
+            <a href="/music/" class={`${navLinkClass("/music/", "violet")} text-zinc-400`}>Music</a>
             <a href="/contact" class={navLinkClass("/contact")}>Contact</a>
           </nav>
         </div>

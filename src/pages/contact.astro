@@ -4,93 +4,58 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Contact | DaVisco Entertainment"
-  description="Simple contact page with social links and a message form for DaVisco Entertainment."
+  description="Follow DaVisco updates or send a direct message."
   theme="neutral"
 >
-  <section>
-    <p class="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">
-      Contact
-    </p>
-    <h1 class="text-4xl font-bold text-white md:text-6xl">
-      Get in Touch
-    </h1>
-    <p class="mt-5 max-w-3xl text-lg leading-8 text-zinc-400">
-      Follow updates on social channels or leave a quick message.
-    </p>
+  <section class="contact-open-hero">
+    <p class="contact-open-kicker">Contact</p>
+    <h1>Let&apos;s connect.</h1>
+    <p>Follow the work, explore the music, or send a message directly.</p>
   </section>
 
-  <section class="mt-12 grid gap-6 md:grid-cols-2">
-    <article class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
-      <p class="text-xs uppercase tracking-[0.25em] text-cyan-400">Social</p>
-      <h2 class="mt-3 text-2xl font-semibold text-white">
-        Social Channels
-      </h2>
-      <p class="mt-3 text-zinc-400">
-        Main places to follow releases, development updates, and background music packs.
-      </p>
-      <div class="mt-5 grid gap-3">
-        <a
-          href="https://www.youtube.com/@DaViscoBackgroundLab"
-          target="_blank"
-          rel="noreferrer"
-          class="rounded-xl border border-zinc-700 bg-zinc-950/60 p-4 hover:border-zinc-500"
-        >
-          <p class="text-sm font-semibold text-white">YouTube · DaVisco Background Lab</p>
-          <p class="mt-1 text-sm text-zinc-400">Music previews, packs, mixes, and release updates.</p>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/david-volf-6a2b79120"
-          target="_blank"
-          rel="noreferrer"
-          class="rounded-xl border border-zinc-700 bg-zinc-950/60 p-4 hover:border-zinc-500"
-        >
-          <p class="text-sm font-semibold text-white">LinkedIn</p>
-          <p class="mt-1 text-sm text-zinc-400">Development updates, roadmap context, and professional profile.</p>
-        </a>
-        <a
-          href="/posts/"
-          class="rounded-xl border border-zinc-700 bg-zinc-950/60 p-4 hover:border-zinc-500"
-        >
-          <p class="text-sm font-semibold text-white">Posts & Devlog</p>
-          <p class="mt-1 text-sm text-zinc-400">Build updates, testing notes, and release logs.</p>
-        </a>
+  <section class="contact-open-grid">
+    <div class="contact-open-social">
+      <div class="contact-open-section-head">
+        <p class="contact-open-kicker">Stay close</p>
+        <h2>Follow DaVisco</h2>
+        <p>Development updates, music previews and new releases.</p>
       </div>
-    </article>
 
-    <article class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
-      <p class="text-xs uppercase tracking-[0.25em] text-cyan-400">Message</p>
-      <h2 class="mt-3 text-2xl font-semibold text-white">Leave a Message</h2>
-      <p class="mt-3 text-zinc-400">
-        This opens your email app with a prefilled message.
-      </p>
+      <div class="contact-open-links">
+        <a href="https://www.youtube.com/@DaViscoBackgroundLab" target="_blank" rel="noreferrer" class="contact-open-link">
+          <span class="contact-open-icon contact-open-icon--youtube" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg>
+          </span>
+          <span><strong>YouTube</strong><small>DaVisco Background Lab · previews and releases</small></span>
+          <span class="contact-open-arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <form id="contact-form" class="mt-5 grid gap-3">
-        <input
-          id="contact-name"
-          type="text"
-          placeholder="Your name"
-          class="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-cyan-500 focus:outline-none"
-        />
-        <input
-          id="contact-subject"
-          type="text"
-          placeholder="Subject"
-          class="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-cyan-500 focus:outline-none"
-        />
-        <textarea
-          id="contact-message"
-          rows="5"
-          placeholder="Your message"
-          class="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-cyan-500 focus:outline-none"
-        ></textarea>
-        <button
-          type="submit"
-          class="btn-primary-brand rounded-lg px-4 py-2 text-sm font-semibold text-zinc-950"
-        >
-          Send via Email
-        </button>
+        <a href="https://www.linkedin.com/in/david-volf-6a2b79120" target="_blank" rel="noreferrer" class="contact-open-link">
+          <span class="contact-open-icon contact-open-icon--linkedin" aria-hidden="true"><span>in</span></span>
+          <span><strong>LinkedIn</strong><small>Development updates and professional profile</small></span>
+          <span class="contact-open-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="contact-open-form-wrap">
+      <div class="contact-open-section-head">
+        <p class="contact-open-kicker">Direct message</p>
+        <h2>Send a message</h2>
+        <p>This opens your email app with a prefilled message.</p>
+      </div>
+
+      <form id="contact-form" class="contact-open-form">
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" type="text" placeholder="Your name" />
+        <label for="contact-subject">Subject</label>
+        <input id="contact-subject" type="text" placeholder="Subject" />
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" rows="5" placeholder="Your message"></textarea>
+        <button type="submit" class="contact-open-submit">Open email draft</button>
       </form>
-    </article>
+    </div>
   </section>
 
   <script is:inline>

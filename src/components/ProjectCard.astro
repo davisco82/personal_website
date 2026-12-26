@@ -9,11 +9,14 @@ const {
   tone = "cyan",
   image,
   imageAlt,
+  projectHref,
   layout = "compact",
 } = Astro.props;
 
 const primaryLink = links[0];
 const secondaryLink = links[1];
+const titleHref = projectHref ?? `/projects/${slug}`;
+const titleExternal = titleHref.startsWith("http");
 ---
 
 <article class={`project-card project-card--${tone} project-card--${layout}`}>
@@ -34,23 +37,12 @@ const secondaryLink = links[1];
             <span>{title}</span>
           </div>
         )}
-        {primaryLink && (
-          <a
-            href={primaryLink.href}
-            target={primaryLink.external ? "_blank" : undefined}
-            rel={primaryLink.external ? "noreferrer" : undefined}
-            class="project-card__hero-preview"
-          >
-            <span class="project-card__hero-preview-icon">▶</span>
-            <span>See preview</span>
-          </a>
-        )}
       </div>
 
       <div class="project-card__body">
         <div class="flex items-start justify-between gap-4">
           <h2 class="text-2xl font-bold text-white md:text-3xl">
-            <a href={`/projects/${slug}`} class="project-card__title-link">
+            <a href={titleHref} target={titleExternal ? "_blank" : undefined} rel={titleExternal ? "noreferrer" : undefined} class="project-card__title-link">
               {title}
             </a>
           </h2>
@@ -111,7 +103,7 @@ const secondaryLink = links[1];
 
       <div class={image ? "mt-4 flex items-start justify-between gap-4" : "flex items-start justify-between gap-4"}>
         <h2 class="text-2xl font-bold text-white">
-          <a href={`/projects/${slug}`} class="project-card__title-link">
+          <a href={titleHref} target={titleExternal ? "_blank" : undefined} rel={titleExternal ? "noreferrer" : undefined} class="project-card__title-link">
             {title}
           </a>
         </h2>
