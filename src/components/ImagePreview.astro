@@ -1,0 +1,140 @@
+---
+const { src, alt, width, height, class: className = "", loading = "lazy" } = Astro.props;
+---
+
+<a
+  href={src}
+  class:list={["image-preview-trigger", className]}
+  aria-label={`Enlarge image: ${alt}`}
+  data-image-preview-trigger
+>
+  <img src={src} alt={alt} width={width} height={height} loading={loading} />
+  <span class="image-preview-hint" aria-hidden="true">Enlarge image <span>↗</span></span>
+</a>
+
+<dialog class="image-preview-dialog" aria-label={`Image preview: ${alt}`} data-image-preview-dialog>
+  <form method="dialog" class="image-preview-dialog__close-form">
+    <button class="image-preview-dialog__close" aria-label="Close image preview">×</button>
+  </form>
+  <img src={src} alt={alt} width={width} height={height} />
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-image-preview-trigger]").forEach((trigger) => {
+    const dialog = trigger.parentElement?.querySelector<HTMLDialogElement>("[data-image-preview-dialog]");
+    if (!dialog) return;
+
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
+
+<style>
+  .image-preview-trigger {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: inherit;
+    cursor: zoom-in;
+  }
+
+  .image-preview-trigger img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 180ms ease;
+  }
+
+  .image-preview-trigger:hover img,
+  .image-preview-trigger:focus-visible img {
+    transform: scale(1.015);
+  }
+
+  .image-preview-trigger:focus-visible {
+    outline: 2px solid rgb(144, 209, 255);
+    outline-offset: 3px;
+  }
+
+  .image-preview-hint {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(5, 8, 15, 0.78);
+    padding: 0.35rem 0.65rem;
+    color: white;
+    font: 600 0.7rem/1.2 "Sora", "Segoe UI", sans-serif;
+    opacity: 0.9;
+    transition: opacity 180ms ease;
+  }
+
+  .image-preview-trigger:hover .image-preview-hint,
+  .image-preview-trigger:focus-visible .image-preview-hint {
+    opacity: 1;
+  }
+
+  .image-preview-dialog {
+    position: relative;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  .image-preview-dialog::backdrop {
+    background: rgba(3, 6, 12, 0.88);
+    backdrop-filter: blur(7px);
+  }
+
+  .image-preview-dialog > img {
+    display: block;
+    max-width: 96vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border: 1px solid rgba(144, 209, 255, 0.28);
+    border-radius: 0.9rem;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .image-preview-dialog__close-form {
+    position: absolute;
+    z-index: 1;
+    top: 0.65rem;
+    right: 0.65rem;
+    margin: 0;
+  }
+
+  .image-preview-dialog__close {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(5, 8, 15, 0.82);
+    color: white;
+    font: 400 1.65rem/1 "Sora", "Segoe UI", sans-serif;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-preview-trigger img,
+    .image-preview-hint {
+      transition: none;
+    }
+  }
+</style>

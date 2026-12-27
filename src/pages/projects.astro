@@ -1,15 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import ImagePreview from "../components/ImagePreview.astro";
+import { getCollection, render } from "astro:content";
 
 const projects = await getCollection("projects");
 const footballeon = projects.find((project) => project.id === "football-legacy-2026");
-const earlyGames = ["real-world-hero", "agent-usa"]
-  .map((slug) => projects.find((project) => project.id === slug))
-  .filter(Boolean);
-const apps = ["vibronyx", "tidytap"]
-  .map((slug) => projects.find((project) => project.id === slug))
-  .filter(Boolean);
+const otherProjects = projects
+  .filter((project) => project.id !== "football-legacy-2026")
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const footballeonUpdates = (await getCollection("posts"))
+  .filter((post) => !post.data.draft && post.data.tags?.includes("footballeon"))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const renderedFootballeonUpdates = await Promise.all(
+  footballeonUpdates.map(async (post) => ({
+    post,
+    Content: (await render(post)).Content,
+  }))
+);
 ---
 
 <BaseLayout
@@ -23,63 +30,81 @@ const apps = ["vibronyx", "tidytap"]
     <p class="project-open-lead">A focused view of what is currently being built, tested and refined inside DaVisco.</p>
   </section>
 
-  <section id="games" class="project-open-section">
+  <section id="featured-project" class="project-open-section">
     <div class="project-open-section-head">
       <div>
-        <h2>Games</h2>
-        <p>The active game projects within the DaVisco ecosystem.</p>
+        <p class="project-open-kicker">Main project</p>
+        <h2>Footballeon</h2>
+        <p>A football management game about building a squad, planning matchday and guiding a club through each season.</p>
       </div>
     </div>
 
     {footballeon && (
       <article id="footballeon" class="project-open-feature">
         <div class="project-open-feature__logo">
-          <img src="/images/content/tools/footballeon-logo.webp" alt="Footballeon" loading="eager" />
+          <ImagePreview
+            src="/images/footballeon-dashboard.webp"
+            alt="Footballeon manager dashboard showing the test season"
+            width={1920}
+            height={1059}
+            loading="eager"
+          />
         </div>
         <div class="project-open-feature__content">
           <div class="project-open-kicker">Featured game · launching spring 2027</div>
           <h3>Footballeon</h3>
-          <p>Football management simulation built around long-term club decisions, squad development and a living season loop.</p>
-          <p class="project-open-test">Official launch planned for spring 2027</p>
+          <p>Build your squad, prepare for matches and make the decisions that shape your club over a full season.</p>
+          <p class="project-open-test">Test season live · registration open in 5 countries · full launch planned for spring 2027</p>
           <div class="project-open-actions">
-            <a href="https://footballeon.davisco.dev/register" target="_blank" rel="noreferrer" class="project-open-button project-open-button--primary">Register for the game</a>
+            <a href="https://footballeon.davisco.dev/register" target="_blank" rel="noreferrer" class="project-open-button project-open-button--primary">Join the test season</a>
             <a href="https://footballeon.davisco.dev/login" target="_blank" rel="noreferrer" class="project-open-button">Log in</a>
           </div>
         </div>
       </article>
     )}
 
-    {earlyGames.map((project) => (
-      <article class="project-open-secondary">
-        <div class:list={["project-open-secondary__logo", project.id === "agent-usa" && "project-open-secondary__logo--agent"]}>
-          {project.id === "real-world-hero" ? (
-            <img src="/images/content/tools/real_world_hero_logo.webp" alt="Real World Hero logo" loading="lazy" />
-          ) : (
-            <span>AGENT<br />USA</span>
-          )}
+    {renderedFootballeonUpdates.length > 0 && (
+      <section id="footballeon-devlog" aria-labelledby="footballeon-devlog-title" class="project-open-section mt-10 scroll-mt-8 border-t border-zinc-800/80 pt-7">
+        <div class="project-open-section-head">
+          <div>
+            <p class="project-open-kicker">Footballeon · Dev log</p>
+            <h2 id="footballeon-devlog-title">Development notes</h2>
+            <p>Small updates from the test season, listed newest first.</p>
+          </div>
         </div>
-        <div>
-          <p class:list={["project-open-kicker", project.id === "agent-usa" ? "project-open-kicker--agent" : "project-open-kicker--orange"]}>{project.data.status}</p>
-          <h3>{project.data.title}</h3>
-          <p>{project.data.description}</p>
+        <div class="mt-5 divide-y divide-zinc-800/80 border-y border-zinc-800/80">
+          {renderedFootballeonUpdates.map(({ post, Content }) => (
+            <article class="grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5">
+              <time datetime={post.data.pubDate.toISOString()} class="pt-1 text-xs font-medium text-zinc-500">
+                {post.data.pubDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
+              <div>
+                <h3 class="text-lg font-semibold text-white">{post.data.title}</h3>
+                <p class="mt-1 text-sm leading-6 text-zinc-400">{post.data.description}</p>
+                <div class="mt-3 max-w-3xl text-sm leading-7 text-zinc-300">
+                  <Content />
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </article>
-    ))}
+      </section>
+    )}
   </section>
 
-  <section id="apps-tools" class="project-open-section project-open-section--apps">
+  <section id="other-projects" class="project-open-section project-open-section--apps">
     <div class="project-open-section-head">
       <div>
-        <h2>Apps &amp; Tools</h2>
-        <p>Focused utilities currently in development.</p>
+        <h2>Other projects in development</h2>
+        <p>More games and tools being built through DaVisco.</p>
       </div>
     </div>
 
     <div class="project-open-tools">
-      {apps.map((project) => (
-        <article class="project-open-tool">
-          <p class="project-open-kicker project-open-kicker--violet">{project.data.status}</p>
-          <h3>{project.data.title}</h3>
+      {otherProjects.map((project) => (
+        <article class="project-open-tool border-t border-zinc-800/80 pt-4">
+          <p class:list={["project-open-kicker", project.id === "agent-usa" ? "project-open-kicker--agent" : "project-open-kicker--violet"]}>{project.data.status}</p>
+          <h3><a href={`/projects/${project.id}/`} class="hover:text-cyan-200">{project.data.title} <span aria-hidden="true">↗</span></a></h3>
           <p>{project.data.description}</p>
         </article>
       ))}
